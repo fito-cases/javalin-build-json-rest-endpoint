@@ -1,0 +1,7 @@
+deliverables:
+  - type: code_change
+    path: src/main/kotlin/com/fito/cases/jsonendpoint/App.kt
+    description: "Implement the getUser handler so GET /users/{id} returns the user as JSON."
+  - type: tests_passing
+    target: ./gradlew test
+    description: "All tests in AppTest must pass."

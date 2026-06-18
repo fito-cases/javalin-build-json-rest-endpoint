@@ -1,0 +1,44 @@
+criteria:
+  - id: implement-json-endpoint
+    title: "GET /users/{id} returns the user as JSON"
+    knowledge_component: usage-scenario:javalin.serving-a-json-rest-endpoint
+    bloom_level: APPLICATION
+    weight: 70
+    levels:
+      - score: 0
+        label: not_achieved
+        description: "The endpoint is not implemented or the tests fail."
+      - score: 1
+        label: partial
+        description: "Returns the user but with the wrong content type, or does not handle the unknown-id case."
+      - score: 2
+        label: achieved
+        description: "Returns the user as application/json and 404 for an unknown id; the tests pass."
+      - score: 3
+        label: exemplary
+        description: "Also validates the id with pathParamAsClass so a non-integer id yields a 400 instead of a 500."
+    evaluation_method:
+      type: automated
+      command: "./gradlew test"
+      passing_condition: "all AppTest tests pass (gradle test exits 0)"
+  - id: explain-context-usage
+    title: "Explain how the Context fulfills the exchange"
+    knowledge_component: concept:javalin.context
+    bloom_level: COMPREHENSION
+    weight: 30
+    levels:
+      - score: 0
+        label: not_achieved
+        description: "No explanation of how the endpoint reads input and writes output."
+      - score: 1
+        label: partial
+        description: "Names the methods used without explaining the read/write split."
+      - score: 2
+        label: achieved
+        description: "Explains that the Context reads the request (pathParam) and stages the response (json / status)."
+      - score: 3
+        label: exemplary
+        description: "Also notes pathParamAsClass returns a Validator that turns a bad id into a 400 automatically."
+    evaluation_method:
+      type: ai
+      prompt_hint: "Look for: Context read side (pathParamAsClass / pathParam) vs write side (json / status); validation turning bad input into a 400."

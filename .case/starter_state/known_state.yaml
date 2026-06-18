@@ -1,0 +1,6 @@
+branch: v1.0.0
+build_status: failing
+lint_errors: false
+missing_implementations:
+  - path: src/main/kotlin/com/fito/cases/jsonendpoint/App.kt
+    description: "getUser is a stub (TODO); implement GET /users/{id} to return the user as JSON and 404 on an unknown id."

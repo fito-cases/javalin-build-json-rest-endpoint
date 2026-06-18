@@ -1,0 +1,5 @@
+prerequisites:
+  - knowledge_component: concept:javalin.handler
+    bloom_level: COMPREHENSION
+    description: "Must already understand the Handler contract: a function of Context registered on a route."
+    mandatory: true

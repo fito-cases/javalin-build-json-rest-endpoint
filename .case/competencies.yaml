@@ -1,0 +1,9 @@
+competencies:
+  - knowledge_component: usage-scenario:javalin.serving-a-json-rest-endpoint
+    bloom_level: APPLICATION
+    description: "Apply the recipe — create the app with the route at config time, bind a path-parameter endpoint, validate the parameter, and serialize with ctx.json — to build a working JSON endpoint."
+    weight: primary
+  - knowledge_component: concept:javalin.context
+    bloom_level: COMPREHENSION
+    description: "Use the Context's read side (pathParamAsClass) and write side (json / status) to fulfill the exchange."
+    weight: secondary

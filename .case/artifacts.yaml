@@ -1,0 +1,10 @@
+artifacts:
+  - path: src/main/kotlin/com/fito/cases/jsonendpoint/App.kt
+    role: scaffold
+    description: "The Javalin app skeleton; implement the getUser handler here."
+  - path: src/test/kotlin/com/fito/cases/jsonendpoint/AppTest.kt
+    role: reference
+    description: "Tests describing the expected endpoint behavior (200 + application/json, and 404 for an unknown id)."
+  - path: build.gradle.kts
+    role: reference
+    description: "Build and dependencies (Javalin 7, Jackson, javalin-testtools)."

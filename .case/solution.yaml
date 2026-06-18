@@ -1,0 +1,7 @@
+branch: case/solution-v1.0.0
+visibility: post_completion
+notes: solution/notes.md
+acceptable_solutions:
+  - id: primary
+    branch: case/solution-v1.0.0
+    description: "Validate the id with pathParamAsClass, look up the user, ctx.json the result, NotFoundResponse on a miss."
