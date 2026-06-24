@@ -17,7 +17,17 @@ private val users = mapOf(1 to "Ada", 2 to "Linus", 3 to "Grace")
  * The tests in `AppTest` describe the expected behavior.
  */
 fun getUser(ctx: Context) {
-    TODO("Implement GET /users/{id}: read the id, look up the user, respond with JSON")
+    val id = ctx.pathParam("id").toIntOrNull()
+    if (id == null) {
+        ctx.status(400).json(mapOf("error" to "invalid id"))
+        return
+    }
+    val name = users[id]
+    if (name == null) {
+        ctx.status(404).json(mapOf("error" to "user not found"))
+        return
+    }
+    ctx.json(User(id, name))
 }
 
 /** Builds the (unstarted) Javalin app so tests can drive it without binding a port. */
