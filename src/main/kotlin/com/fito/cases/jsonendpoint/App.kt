@@ -2,6 +2,7 @@ package com.fito.cases.jsonendpoint
 
 import io.javalin.Javalin
 import io.javalin.http.Context
+import io.javalin.http.NotFoundResponse
 
 /** The resource the endpoint returns. With the default Jackson mapper it serializes as-is. */
 data class User(val id: Int, val name: String)
@@ -17,7 +18,9 @@ private val users = mapOf(1 to "Ada", 2 to "Linus", 3 to "Grace")
  * The tests in `AppTest` describe the expected behavior.
  */
 fun getUser(ctx: Context) {
-    TODO("Implement GET /users/{id}: read the id, look up the user, respond with JSON")
+    val id = ctx.pathParamAsClass("id", Int::class.java).get()
+    val name = users[id] ?: throw NotFoundResponse("No user with id $id")
+    ctx.json(User(id, name))
 }
 
 /** Builds the (unstarted) Javalin app so tests can drive it without binding a port. */
