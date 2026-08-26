@@ -9,4 +9,4 @@ A Javalin service skeleton is in place; implement the `GET /users/{id}` endpoint
 
 ## Getting started
 
-Fork the `v1.0.0` branch, run `./gradlew test`, and read the failing tests. Implement the `getUser` handler in `App.kt` so the suite passes, then open a pull request.
+Open the case on its starter branch, run `./gradlew test`, and read the failing tests. Implement the `getUser` handler in `App.kt` so the suite passes, then open a pull request.
